@@ -351,7 +351,14 @@ export async function auditLive(input, { timeout = 10000, fetcher = fetch, verif
   const tagged = await probe('utm', utm);
   const robot = await probe('robots', new URL('/robots.txt', canonical), { body: true });
   const robots = robot.text !== undefined && !/^\s*</.test(robot.text) ? analyzeRobots(robot.text) : undefined;
-  const sitemap = await probe('sitemap', new URL('/sitemap.xml', canonical), { method: 'HEAD' });
+  const sitemapMatch = robot.text?.match(/^\s*Sitemap:\s*(https?:\/\/\S+)/im);
+  let sitemapUrl = new URL('/sitemap.xml', canonical);
+  if (sitemapMatch) {
+    try { const u = new URL(sitemapMatch[1].trim()); if (u.host === canonical.host) sitemapUrl = u; } catch {}
+  }
+  let sitemap = await probe('sitemap', sitemapUrl, { method: 'HEAD' });
+  if (sitemap.status === 404 && sitemapUrl.pathname === '/sitemap.xml')
+    sitemap = await probe('sitemap-index', new URL('/sitemap-index.xml', canonical), { method: 'HEAD' });
   if (sitemap.status === 404 || sitemap.status >= 500 || (sitemap.url && sitemap.url.host !== canonical.host))
     add('MED', 'discovery', 'LIVE_SITEMAP_UNAVAILABLE', 'Check the sitemap URL', 'Sitemap status ' + sitemap.status + ' or unexpected final host.', 'Serve a valid sitemap or advertise its intentional location in robots.txt.');
   if (!robots && robot.status) unknown.push({ target, check: 'robots', status: 'unknown', reason: 'No usable robots response (HTTP ' + robot.status + ')' });
