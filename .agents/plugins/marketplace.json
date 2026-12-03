@@ -1,0 +1,12 @@
+{
+  "name": "cloudflare-prod-audit",
+  "interface": { "displayName": "Cloudflare Prod Audit" },
+  "plugins": [
+    {
+      "name": "cloudflare-prod-audit",
+      "source": { "source": "url", "url": "https://github.com/deeflect/cloudflare-prod-audit.git", "ref": "main" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "cloudflare-prod-audit",
+  "description": "Read-only Cloudflare production audit skill for coding agents.",
+  "owner": { "name": "deeflect", "url": "https://github.com/deeflect" },
+  "plugins": [
+    {
+      "name": "cloudflare-prod-audit",
+      "description": "Audit deployed Cloudflare sites across Wrangler config, zone settings, and live HTTP. Catches Worker billing waste, AI crawler/GEO breakage, cache leaks, and storage cost traps. Read-only.",
+      "source": "./",
+      "category": "devops",
+      "tags": ["cloudflare", "audit", "geo", "caching", "billing"]
+    }
+  ]
+}

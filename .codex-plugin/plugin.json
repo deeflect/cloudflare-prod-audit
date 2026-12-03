@@ -1,0 +1,28 @@
+{
+  "name": "cloudflare-prod-audit",
+  "version": "1.0.0",
+  "description": "Audit deployed Cloudflare sites across Wrangler config, zone settings, and live HTTP. Catches Worker billing waste, AI crawler/GEO breakage, cache leaks, and storage cost traps. Read-only.",
+  "author": { "name": "deeflect", "url": "https://github.com/deeflect" },
+  "homepage": "https://github.com/deeflect/cloudflare-prod-audit",
+  "repository": "https://github.com/deeflect/cloudflare-prod-audit",
+  "license": "MIT",
+  "keywords": ["cloudflare", "workers", "wrangler", "audit", "caching", "geo", "ai-crawlers", "billing"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Cloudflare Prod Audit",
+    "shortDescription": "Read-only Cloudflare production audit",
+    "longDescription": "Reconciles Wrangler config, zone dashboard/API settings, and live HTTP behavior. Flags Worker billing waste, AI crawler and GEO breakage, Set-Cookie cache leaks, and R2/Images/Containers cost traps. GET/HEAD only.",
+    "developerName": "deeflect",
+    "category": "Developer Tools",
+    "capabilities": ["Instructions", "Scripts"],
+    "websiteURL": "https://github.com/deeflect/cloudflare-prod-audit",
+    "defaultPrompt": [
+      "Audit this repo's Cloudflare setup before launch.",
+      "Why is my Workers bill higher than expected?",
+      "Check if AI search crawlers can reach my site."
+    ],
+    "brandColor": "#7C9A5B",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
+}

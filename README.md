@@ -1,7 +1,8 @@
 <h1 align="center">cloudflare-prod-audit</h1>
 <p align="center"><strong>Agent skill + read-only CLI that checks what your Cloudflare sites do in production</strong></p>
-<p align="center"><a href="#install">Install</a> · <a href="#standalone-cli">CLI</a> · <a href="#example-output">Example</a> · <a href="SKILL.md">SKILL.md</a> · <a href="https://github.com/deeflect/cloudflare-prod-audit/issues/new">Report an issue</a></p>
+<p align="center"><a href="#install">Install</a> · <a href="#standalone-cli">CLI</a> · <a href="#example-output">Example</a> · <a href="skills/cloudflare-prod-audit/SKILL.md">SKILL.md</a> · <a href="https://github.com/deeflect/cloudflare-prod-audit/issues/new">Report an issue</a></p>
 <p align="center"><img src="https://img.shields.io/badge/agent%20skill-SKILL.md-7C9A5B?style=flat-square" alt="agent skill: SKILL.md"> <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity-7C9A5B?style=flat-square" alt="works with Claude Code, Codex, Cursor, Antigravity"> <img src="https://img.shields.io/badge/node-20%2B%20%C2%B7%20zero%20deps-7C9A5B?style=flat-square" alt="node 20+, zero deps"> <img src="https://img.shields.io/badge/license-MIT-7C9A5B?style=flat-square" alt="license: MIT"></p>
+<p align="center"><img src="assets/hero.png" alt="cloudflare-prod-audit: repo, zone API and live HTTP findings in one read-only pass" width="100%"></p>
 
 cloudflare-prod-audit is an open-source agent skill for Claude Code, Codex, Cursor, and Antigravity, plus a zero-dependency read-only Node 20+ CLI.
 
@@ -22,39 +23,56 @@ Updated December 2026.
 
 ## Install
 
-### Skills CLI (`skills.sh`: Claude Code, Codex, Cursor, Antigravity)
+### Claude Code plugin
+
+```bash
+/plugin marketplace add deeflect/cloudflare-prod-audit
+/plugin install cloudflare-prod-audit@cloudflare-prod-audit
+```
+
+### Codex plugin
+
+```bash
+codex plugin marketplace add deeflect/cloudflare-prod-audit
+codex plugin add cloudflare-prod-audit@cloudflare-prod-audit
+```
+
+### Skills CLI (`skills.sh`: Claude Code, Codex, Cursor, Antigravity, and more)
 
 ```bash
 npx skills add deeflect/cloudflare-prod-audit
 ```
 
-### Manual install
+### Manual
 
-Clone or copy this folder into your agent's skills directory:
+Copy `skills/cloudflare-prod-audit/` into your agent's skills folder:
+
 - **Claude Code:** `~/.claude/skills/cloudflare-prod-audit`
 - **Codex:** `~/.codex/skills/cloudflare-prod-audit`
 - **Project-local:** `.agents/skills/cloudflare-prod-audit`
 
+Then ask your agent something like "audit this repo's Cloudflare setup before launch" or "why is my Workers bill this high?"
+
 ## Standalone CLI
 
-`scripts/cf-audit.mjs` needs Node 20+ and nothing else.
+`skills/cloudflare-prod-audit/scripts/cf-audit.mjs` needs Node 20+ and nothing else.
 
 ```bash
 # Audit a single repo
-node scripts/cf-audit.mjs --repo /path/to/app
+node skills/cloudflare-prod-audit/scripts/cf-audit.mjs --repo /path/to/app
 
 # Audit an entire workspace of Cloudflare repos
-node scripts/cf-audit.mjs --scan-root /path/to/coding
+node skills/cloudflare-prod-audit/scripts/cf-audit.mjs --scan-root /path/to/coding
 
 # Probe live hostnames (redirects, cache hit/UTM split, /robots.txt GEO, HTML traps, WAF probes)
-node scripts/cf-audit.mjs --url https://example.com --url https://docs.example.com
+node skills/cloudflare-prod-audit/scripts/cf-audit.mjs --url https://example.com --url https://docs.example.com
 
 # Full 3-layer audit (Repo + Live HTTP + Read-Only Cloudflare API)
-CLOUDFLARE_API_TOKEN=your_ro_token node scripts/cf-audit.mjs \
+CLOUDFLARE_API_TOKEN=your_ro_token node skills/cloudflare-prod-audit/scripts/cf-audit.mjs \
   --api --zone example.com --repo /path/to/app --url https://example.com
 
 # Or reuse existing local Wrangler OAuth login (read-only)
-node scripts/cf-audit.mjs --api --wrangler-oauth --zone example.com
+node skills/cloudflare-prod-audit/scripts/cf-audit.mjs --api --wrangler-oauth --zone example.com
 ```
 
 ### Read-only API token scopes
@@ -72,7 +90,11 @@ Create a scoped Custom Token in **My Profile → API Tokens** with read-only sco
 
 A `403` on any check shows up as `unknown` with the dashboard click path, so you can start with fewer scopes.
 
-## Example Output
+## Example output
+
+<img src="assets/example-output.png" alt="Example audit findings table" width="100%">
+
+The agent gets the same findings as a Markdown table with evidence:
 
 ```markdown
 | Severity | Layer | Target | Finding | Evidence |
@@ -88,16 +110,20 @@ A `403` on any check shows up as `unknown` with the dashboard click path, so you
 
 ```text
 cloudflare-prod-audit/
-├── SKILL.md                                     # Agent workflow & safety guardrails
-├── references/
-│   ├── 01-workers-routing-billing.md            # Static Assets, Workers Cache trap, Observability, Spend limits, Snippets
-│   ├── 02-storage-ai-edge-billing-traps.md      # R2, KV, D1, DO, Images, Containers, Workers AI, Browser Run, Argo
-│   ├── 03-caching-headers-vary.md               # CDN vs Worker order, Set-Cookie trap, Vary, Query keys, Purge
-│   ├── 04-geo-ai-crawlers-bots.md               # Sept 2026 AI Crawler split, Managed robots.txt, Perplexity, BFM vs SBFM
-│   ├── 05-dashboard-zone-baseline.md            # Full Dashboard vs API vs Wrangler ownership & plan matrix
-│   └── 06-framework-deploy-traps.md             # Astro, Next/OpenNext, Vite, Hono, SvelteKit, deploy safety, Email
-├── scripts/cf-audit.mjs                         # Zero-dependency Node 20+ read-only auditor
-└── tests/cf-audit.test.mjs                      # `node --test` suite
+├── skills/cloudflare-prod-audit/
+│   ├── SKILL.md                                 # Agent workflow & safety guardrails
+│   ├── references/
+│   │   ├── 01-workers-routing-billing.md        # Static Assets, Workers Cache trap, Observability, Spend limits, Snippets
+│   │   ├── 02-storage-ai-edge-billing-traps.md  # R2, KV, D1, DO, Images, Containers, Workers AI, Browser Run, Argo
+│   │   ├── 03-caching-headers-vary.md           # CDN vs Worker order, Set-Cookie trap, Vary, Query keys, Purge
+│   │   ├── 04-geo-ai-crawlers-bots.md           # Sept 2026 AI Crawler split, Managed robots.txt, Perplexity, BFM vs SBFM
+│   │   ├── 05-dashboard-zone-baseline.md        # Full Dashboard vs API vs Wrangler ownership & plan matrix
+│   │   └── 06-framework-deploy-traps.md         # Astro, Next/OpenNext, Vite, Hono, SvelteKit, deploy safety, Email
+│   └── scripts/cf-audit.mjs                     # Zero-dependency Node 20+ read-only auditor
+├── .claude-plugin/                              # Claude Code plugin + marketplace manifests
+├── .codex-plugin/  .agents/plugins/             # Codex plugin + marketplace manifests
+├── assets/                                      # Icon, hero, social preview (HTML sources in assets/src)
+└── tests/cf-audit.test.mjs                      # `node --test tests/cf-audit.test.mjs`
 ```
 
 ## License

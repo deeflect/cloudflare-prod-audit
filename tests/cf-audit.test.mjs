@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { parseJSONC, parseTOML, auditRepo, discover, analyzeLive, analyzeRobots, auditLive, analyzeZone, auditAPI } from '../scripts/cf-audit.mjs';
+import { parseJSONC, parseTOML, auditRepo, discover, analyzeLive, analyzeRobots, auditLive, analyzeZone, auditAPI } from '../skills/cloudflare-prod-audit/scripts/cf-audit.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const cli = path.resolve(here, '../scripts/cf-audit.mjs');
+const cli = path.resolve(here, '../skills/cloudflare-prod-audit/scripts/cf-audit.mjs');
 const codes = findings => findings.map(f => f.code);
 const envelope = (result, info) => Response.json({ success: true, result, result_info: info });
 const denied = () => Response.json({ success: false, errors: [{ code: 10000, message: 'private error details' }] }, { status: 403 });

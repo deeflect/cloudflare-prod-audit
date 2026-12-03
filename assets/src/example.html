@@ -1,0 +1,19 @@
+<html><head><style>
+*{margin:0;box-sizing:border-box}
+:root{--bg:#12140F;--panel:#1A1D16;--line:#2A2E24;--fg:#ECEFE6;--mut:#8E9585;--g:#7C9A5B;--g2:#A9C285;--hi:#E0795A;--med:#D9B55C}
+body{background:var(--bg);color:var(--fg);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono NL",monospace}
+</style><style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--mut);font-size:.78em;white-space:nowrap;overflow:hidden}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2F3428;flex:none}.bar span{margin-left:8px}
+.body{padding:10px 18px 14px}
+.row{display:grid;grid-template-columns:4.2em 6em 15em 1fr;gap:14px;padding:9px 0;border-bottom:1px solid #22261D;white-space:nowrap}
+.row:last-child{border:0}
+.sev{font-weight:700}.hi{color:var(--hi)}.med{color:var(--med)}.g{color:var(--g2)}
+.lay{color:var(--mut)}.tgt{color:#C7CCBE;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chips span{border:1px solid var(--line);color:var(--mut);padding:7px 12px;border-radius:999px;font-size:15px}
+.layers{display:flex;align-items:center;gap:12px;color:var(--g2);font-size:19px}.layers b{color:var(--mut);font-weight:400}
+</style></head><body style="width:1200px;padding:0;background:transparent"><div class="card mono" style="font-size:18px">
+<div class="bar"><i></i><i></i><i></i><span>node scripts/cf-audit.mjs --api --zone example.com --url https://example.com</span></div>
+<div class="body"><div class="row"><span class="sev hi">HIGH</span><span class="lay">Wrangler</span><span class="tgt">site/wrangler.jsonc:13</span><span class="fd">Broad run_worker_first: true</span></div><div class="row"><span class="sev hi">HIGH</span><span class="lay">API</span><span class="tgt">example.com</span><span class="fd">ssl is flexible</span></div><div class="row"><span class="sev hi">HIGH</span><span class="lay">Live</span><span class="tgt">/robots.txt</span><span class="fd">OAI-SearchBot blocked</span></div><div class="row"><span class="sev med">MED</span><span class="lay">Wrangler</span><span class="tgt">app/wrangler.jsonc:8</span><span class="fd">Full log sampling (1.0)</span></div><div class="row"><span class="sev med">MED</span><span class="lay">Live</span><span class="tgt">example.com</span><span class="fd">Email obfuscation injected</span></div><div class="row"><span class="sev g">OK</span><span class="lay">API</span><span class="tgt">example.com</span><span class="fd">Smart Tiered Cache on</span></div></div></div></body></html>
