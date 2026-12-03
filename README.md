@@ -1,10 +1,19 @@
-# cloudflare-prod-audit
+<h1 align="center">cloudflare-prod-audit</h1>
+<p align="center"><strong>Agent skill + read-only CLI that checks what your Cloudflare sites do in production</strong></p>
+<p align="center"><a href="#install">Install</a> · <a href="#standalone-cli">CLI</a> · <a href="#example-output">Example</a> · <a href="SKILL.md">SKILL.md</a> · <a href="https://github.com/deeflect/cloudflare-prod-audit/issues/new">Report an issue</a></p>
+<p align="center"><img src="https://img.shields.io/badge/agent%20skill-SKILL.md-7C9A5B?style=flat-square" alt="agent skill: SKILL.md"> <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity-7C9A5B?style=flat-square" alt="works with Claude Code, Codex, Cursor, Antigravity"> <img src="https://img.shields.io/badge/node-20%2B%20%C2%B7%20zero%20deps-7C9A5B?style=flat-square" alt="node 20+, zero deps"> <img src="https://img.shields.io/badge/license-MIT-7C9A5B?style=flat-square" alt="license: MIT"></p>
 
-An open-source AI agent skill + zero-dependency read-only audit CLI for **Cloudflare production hardening, GEO/AI crawler visibility, caching, and stopping Worker/billing waste**.
+cloudflare-prod-audit is an open-source agent skill for Claude Code, Codex, Cursor, and Antigravity, plus a zero-dependency read-only Node 20+ CLI.
 
-> **Complements [`cloudflare/skills`](https://github.com/cloudflare/skills):** Cloudflare's official 24 skills teach agents how to *build* with Workers, Wrangler, `cf` CLI, and frameworks. `cloudflare-prod-audit` audits and reconciles **deployed production truth** across the three layers Cloudflare splits apart: **Repo/Wrangler ↔ Zone Dashboard/API ↔ Live HTTP/GEO/Billing**.
+It audits deployed Cloudflare sites across repo/Wrangler config, zone dashboard/API settings, and live HTTP behavior, catching Worker billing waste, AI crawler/GEO breakage, caching leaks, and storage cost traps.
 
-## What it catches (updated December 2026)
+Cloudflare's [`cloudflare/skills`](https://github.com/cloudflare/skills) teach agents how to build. This one checks what is deployed.
+
+Read-only: `GET`/`HEAD` only, never prints tokens, and missing token scopes report as `unknown` instead of crashing.
+
+## What it catches
+
+Updated December 2026.
 
 - **Worker invocation & billing waste:** blanket `run_worker_first: true`, the **July 2026 Workers Cache trap** (`cache.enabled: true` bills cache hits and turns normally-free static assets into billed requests), dedicated redirect Workers that should be free Edge Single Redirects, **Dec 1, 2026 Observability ingestion billing** on 100%-sampled logs, unpinned multi-config `wrangler deploy` footguns, and missing spend-limit coverage (Workers limits exclude KV/R2/D1).
 - **GEO & AI crawler breakage:** the **Sept 15, 2026 AI Crawler split** where `Training → Block` also blocks `Googlebot`, `Bingbot`, and `Applebot` (use `Search → Allow`, `Agents → Allow`, `Training → Disallow` + `Bot Preference Sync`), Managed `robots.txt` overriding wildcard allows, Perplexity's Verified Bot de-listing, and Free Bot Fight Mode breaking webhooks/APIs (unskippable by WAF).
@@ -13,20 +22,22 @@ An open-source AI agent skill + zero-dependency read-only audit CLI for **Cloudf
 
 ## Install
 
-### Skills CLI (`skills.sh` — Claude Code, Codex, Cursor, Antigravity)
+### Skills CLI (`skills.sh`: Claude Code, Codex, Cursor, Antigravity)
+
 ```bash
 npx skills add deeflect/cloudflare-prod-audit
 ```
 
 ### Manual install
+
 Clone or copy this folder into your agent's skills directory:
 - **Claude Code:** `~/.claude/skills/cloudflare-prod-audit`
 - **Codex:** `~/.codex/skills/cloudflare-prod-audit`
 - **Project-local:** `.agents/skills/cloudflare-prod-audit`
 
-## Standalone Read-Only CLI (`scripts/cf-audit.mjs`)
+## Standalone CLI
 
-Requires **Node 20+**. Zero npm dependencies. Strictly read-only (`GET`/`HEAD` only). Never prints tokens.
+`scripts/cf-audit.mjs` needs Node 20+ and nothing else.
 
 ```bash
 # Audit a single repo
@@ -46,7 +57,7 @@ CLOUDFLARE_API_TOKEN=your_ro_token node scripts/cf-audit.mjs \
 node scripts/cf-audit.mjs --api --wrangler-oauth --zone example.com
 ```
 
-### Recommended Read-Only Cloudflare API Token Permissions
+### Read-only API token scopes
 
 Create a scoped Custom Token in **My Profile → API Tokens** with read-only scopes for the zones/accounts you want to audit:
 
@@ -59,7 +70,7 @@ Create a scoped Custom Token in **My Profile → API Tokens** with read-only sco
 | Zone | `Zone WAF:Read`, `Cache Settings:Read`, `Dynamic URL Redirects:Read`, `Zone Transform Rules:Read`, `Config Settings:Read` | Ordered ruleset entrypoints (WAF probes, Cache Rules cookie leaks, Edge Redirects, Security headers) |
 | Account | `Workers Metadata Read-Only` (or `Workers Scripts:Read` + `Workers Routes:Read`) | Deployed Workers, `workers.dev` exposure, custom domains, routes |
 
-Missing scopes never crash the audit — any `403` check is cleanly reported as `unknown` with the Dashboard click path.
+A `403` on any check shows up as `unknown` with the dashboard click path, so you can start with fewer scopes.
 
 ## Example Output
 
@@ -91,4 +102,4 @@ cloudflare-prod-audit/
 
 ## License
 
-MIT
+[MIT](LICENSE) · built by [Dee](https://deeflect.com)

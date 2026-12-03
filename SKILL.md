@@ -1,6 +1,12 @@
 ---
 name: cloudflare-prod-audit
 description: Audit and harden deployed or launching Cloudflare sites across Wrangler/framework config, Zone Dashboard/API settings, and live HTTP/GEO/caching/billing behavior. Use when investigating unexpected Worker invocations or bills, low cache hit ratios, AI/search crawler 403s or GEO visibility issues, Bot Fight Mode webhook breakage, SSL/redirect loops, or reviewing all recommended Cloudflare settings before launch.
+license: MIT
+compatibility: Node 20+ for scripts/cf-audit.mjs. Optional read-only CLOUDFLARE_API_TOKEN or Wrangler OAuth for the API layer.
+metadata:
+  author: deeflect
+  version: "1.0.0"
+  repository: https://github.com/deeflect/cloudflare-prod-audit
 ---
 
 # Cloudflare Production Audit & Hardening
