@@ -15,7 +15,7 @@ An open-source AI agent skill + zero-dependency read-only audit CLI for **Cloudf
 
 ### Skills CLI (`skills.sh` — Claude Code, Codex, Cursor, Antigravity)
 ```bash
-npx skills add <owner>/cloudflare-prod-audit
+npx skills add deeflect/cloudflare-prod-audit
 ```
 
 ### Manual install
